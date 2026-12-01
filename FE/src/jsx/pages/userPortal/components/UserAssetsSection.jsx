@@ -24,8 +24,11 @@ import {
   notifyWalletBalanceUpdated,
   getUserDisplayCurrency,
   convertFiatToUserCurrency,
+  getFiatCurrencyByName,
   useUsdToEurRate,
 } from "../../../../utils/euroCoinUtils";
+import EuroBankDetailsModal from "../../../components/EuroBankDetailsModal";
+import { hasEuroBankAccountData } from "../../../components/euroAccountUtils";
 import AssetWithdrawModals from "../../report/assets/AssetWithdrawModals";
 import { useAssetWithdraw } from "../../report/assets/useAssetWithdraw";
 import {
@@ -60,6 +63,7 @@ export default function UserAssetsSection({ showViewAll = false }) {
   const [ethBalance, setEthBalance] = useState(0);
   const [usdtBalance, setUsdtBalance] = useState(0);
   const [livePrices, setLivePrices] = useState({});
+  const [openBankFiatKey, setOpenBankFiatKey] = useState(null);
 
   const getCoinPrice = (coinSymbol) => {
     const map = {
@@ -243,6 +247,9 @@ export default function UserAssetsSection({ showViewAll = false }) {
   };
 
   const displayCurrency = getUserDisplayCurrency(isUser?.currency);
+  const openBankFiat = FIAT_LIST.find((fiat) => fiat.key === openBankFiatKey) || null;
+  const openBankMeta = openBankFiat ? getFiatCurrencyByName(openBankFiat.key) : null;
+  const openBankAccount = openBankMeta ? isUser?.[openBankMeta.bankAccountField] : null;
 
   const filteredCrypto = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -521,16 +528,21 @@ export default function UserAssetsSection({ showViewAll = false }) {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {FIAT_LIST.map((fiat) => {
-                  const rawBal = Number(getFiatBalance(fiat.key) || 0);
+                  const fiatMeta = getFiatCurrencyByName(fiat.key);
+                  const balanceKey = fiatMeta?.key || fiat.key;
+                  const bankAccount = fiatMeta
+                    ? isUser?.[fiatMeta.bankAccountField]
+                    : null;
+                  const rawBal = Number(getFiatBalance(balanceKey) || 0);
                   const converted = convertFiatToUserCurrency(
                     rawBal,
-                    fiat.key,
+                    balanceKey,
                     isUser?.currency
                   );
-                  const ibanValue =
-                    isUser?.ibanNumber ||
-                    isUser?.iban ||
-                    "—";
+                  const ibanValue = String(
+                    bankAccount?.iban || bankAccount?.accountNumber || ""
+                  ).trim();
+                  const hasBankAccount = hasEuroBankAccountData(bankAccount);
 
                   return (
                     <tr key={fiat.key} className="hover:bg-slate-50/70 transition-colors">
@@ -571,12 +583,23 @@ export default function UserAssetsSection({ showViewAll = false }) {
                         )}
                       </td>
                       <td className="px-6 py-4 text-sm font-mono text-slate-600">
-                        {ibanValue}
+                        {hasBankAccount ? (
+                          <button
+                            type="button"
+                            onClick={() => setOpenBankFiatKey(fiat.key)}
+                            className="font-mono text-sm text-blue-600 hover:text-blue-700 bg-transparent border-0 p-0 cursor-pointer text-left"
+                            title={`View ${fiat.name} bank details`}
+                          >
+                            {ibanValue || "View details"}
+                          </button>
+                        ) : (
+                          "—"
+                        )}
                       </td>
                       <td className="px-6 py-4 text-right whitespace-nowrap">
                         <button
                           type="button"
-                          onClick={() => withdraw.openFiatWithdraw(fiat.key)}
+                          onClick={() => withdraw.openFiatWithdraw(balanceKey)}
                           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border-0 shadow-xs transition-colors cursor-pointer"
                         >
                           Withdraw <ArrowUpRight className="w-3.5 h-3.5" />
@@ -590,6 +613,13 @@ export default function UserAssetsSection({ showViewAll = false }) {
           </div>
         )}
       </div>
+
+      <EuroBankDetailsModal
+        open={Boolean(openBankAccount && hasEuroBankAccountData(openBankAccount))}
+        onClose={() => setOpenBankFiatKey(null)}
+        account={openBankAccount}
+        title={openBankFiat ? `${openBankFiat.name} Bank Account` : "Bank Account"}
+      />
 
       <AssetWithdrawModals
         {...withdraw}
