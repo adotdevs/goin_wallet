@@ -9,4 +9,4 @@ Publish once (or after each new build):
      /var/www/goininvest/downloads/Goininvest-Setup.exe
 
 Every deploy.sh run copies that file into FE/build/downloads/ for the website.
-Download URL: https://www.goininvest.com/downloads/Goininvest-Setup.exe
+Download URL: https://www.coinvero.app/downloads/Goininvest-Setup.exe

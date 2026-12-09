@@ -7,8 +7,8 @@
  * Or with configuration:
  * <script>
  *   window.ChatbotConfig = {
- *     apiUrl: 'https://api.goininvest.com/api/v1',
- *     adminEmail: 'admin@goininvest.com',
+ *     apiUrl: 'https://api.coinvero.app/api/v1',
+ *     adminEmail: 'admin@coinvero.app',
  *     botAvatar: 'https://your-domain.com/bot.jpg'
  *   };
  * </script>
@@ -20,8 +20,8 @@
 
   // Configuration
   const config = window.ChatbotConfig || {};
-  const API_URL = config.apiUrl || 'https://api.goininvest.com/api/v1';
-  const ADMIN_EMAIL = config.adminEmail || 'admin@goininvest.com';
+  const API_URL = config.apiUrl || 'https://api.coinvero.app/api/v1';
+  const ADMIN_EMAIL = config.adminEmail || 'admin@coinvero.app';
   // Get the script's directory to construct the bot avatar path
   const scriptTag = document.currentScript || document.querySelector('script[src*="chatbot-widget.js"]');
   const scriptSrc = scriptTag ? scriptTag.src : '';

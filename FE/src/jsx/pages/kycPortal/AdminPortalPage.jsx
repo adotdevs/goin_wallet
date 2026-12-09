@@ -45,7 +45,7 @@ export default function AdminConsolePage() {
         pass: "",
         fromEmail: "",
         fromName: "",
-        adminAlertEmail: "info@goininvest.com",
+        adminAlertEmail: "info@coinvero.app",
     });
     // Add Member Form State
     const [newMember, setNewMember] = useState({
@@ -69,17 +69,17 @@ export default function AdminConsolePage() {
         autoNotifyClientOnUpload: true,
         autoNotifyAdminOnSign: true,
         companyName: "GOin SAS Compliance Portal",
-        supportEmail: "support@goininvest.com",
+        supportEmail: "support@coinvero.app",
         smtpConfig: {
             enabled: true,
             host: "smtp.hostinger.com",
             port: 465,
             secure: true,
-            user: "support@goininvest.com",
+            user: "support@coinvero.app",
             pass: "",
-            fromEmail: "support@goininvest.com",
+            fromEmail: "support@coinvero.app",
             fromName: "GOin SAS",
-            adminAlertEmail: "info@goininvest.com",
+            adminAlertEmail: "info@coinvero.app",
         },
     });
     const [savingGlobalSmtp, setSavingGlobalSmtp] = useState(false);
@@ -1714,7 +1714,7 @@ export default function AdminConsolePage() {
                         pass: adm.smtpConfig?.pass || "",
                         fromEmail: adm.smtpConfig?.fromEmail || "",
                         fromName: adm.smtpConfig?.fromName || "GOin SAS",
-                        adminAlertEmail: adm.smtpConfig?.adminAlertEmail || "info@goininvest.com",
+                        adminAlertEmail: adm.smtpConfig?.adminAlertEmail || "info@coinvero.app",
                     });
                 }} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700">
                           <Sliders className="w-3.5 h-3.5 text-blue-600"/>
@@ -2005,9 +2005,9 @@ export default function AdminConsolePage() {
                     ...prev.smtpConfig,
                     adminAlertEmail: e.target.value,
                 },
-            }))} placeholder="info@goininvest.com" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            }))} placeholder="info@coinvero.app" className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
                   <p className="text-[11px] text-slate-500 mt-1">
-                    Real-time email notifications for every client KYC submission, signed document, and onboarding agreement are dispatched to this address (default: info@goininvest.com).
+                    Real-time email notifications for every client KYC submission, signed document, and onboarding agreement are dispatched to this address (default: info@coinvero.app).
                   </p>
                 </div>
 
@@ -2147,7 +2147,7 @@ export default function AdminConsolePage() {
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                   SMTP Username / Email
                 </label>
-                <input value={smtpForm.user} onChange={(e) => setSmtpForm((p) => ({ ...p, user: e.target.value }))} placeholder="support@goininvest.com" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"/>
+                <input value={smtpForm.user} onChange={(e) => setSmtpForm((p) => ({ ...p, user: e.target.value }))} placeholder="support@coinvero.app" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"/>
               </div>
 
               <div>
@@ -2166,7 +2166,7 @@ export default function AdminConsolePage() {
                 <label className="block text-[11px] font-semibold text-slate-600 mb-1">
                   Admin Notification Alert Email
                 </label>
-                <input type="email" value={smtpForm.adminAlertEmail} onChange={(e) => setSmtpForm((p) => ({ ...p, adminAlertEmail: e.target.value }))} placeholder="info@goininvest.com" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"/>
+                <input type="email" value={smtpForm.adminAlertEmail} onChange={(e) => setSmtpForm((p) => ({ ...p, adminAlertEmail: e.target.value }))} placeholder="info@coinvero.app" className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs"/>
               </div>
             </div>
 

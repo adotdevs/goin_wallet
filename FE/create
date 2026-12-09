@@ -1,6 +1,6 @@
 server {
     listen 80;
-    server_name goininvest.com www.goininvest.com;
+    server_name coinvero.app www.coinvero.app;
 
     root /var/www/goininvest/FE/build;   # use /dist if Vite
     index index.html;

@@ -90,4 +90,4 @@
 # ═══════════════════════════════════════════════════════════
 #
 #   sudo nginx -T | grep client_max_body_size
-#   curl -I https://api.goininvest.com/api/v1/getLinks
+#   curl -I https://api.coinvero.app/api/v1/getLinks

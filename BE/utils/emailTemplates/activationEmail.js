@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const LOGO_CID = "goininvest-logo@goininvest.com";
+const LOGO_CID = "goininvest-logo@coinvero.app";
 const LOGO_FILENAME = "goininvest-logo.png";
 const DEFAULT_STATIC_LOGO = `/email/${LOGO_FILENAME}`;
 
@@ -30,7 +30,7 @@ const getFrontendBaseUrl = () => {
     return baseUrl;
   }
 
-  return "https://www.goininvest.com";
+  return "https://www.coinvero.app";
 };
 
 const getPublicLogoUrl = () => {

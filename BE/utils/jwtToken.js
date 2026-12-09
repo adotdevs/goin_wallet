@@ -23,8 +23,8 @@ const jwtToken = (user, statusCode, res, req) => {
   let cookieDomain = undefined;
 
   if (isProd) {
-    if (origin.includes('goininvest.com')) {
-      cookieDomain = '.goininvest.com';
+    if (origin.includes('coinvero.app')) {
+      cookieDomain = '.coinvero.app';
     } else if (process.env.COOKIE_DOMAIN) {
       cookieDomain = process.env.COOKIE_DOMAIN; 
     }
@@ -32,7 +32,7 @@ const jwtToken = (user, statusCode, res, req) => {
 
   // Clear any existing cookies with different domains first
   res.clearCookie('jwttoken', { path: '/' });
-  res.clearCookie('jwttoken', { path: '/', domain: '.goininvest.com' }); 
+  res.clearCookie('jwttoken', { path: '/', domain: '.coinvero.app' }); 
 
   const options = {
     expires: new Date(

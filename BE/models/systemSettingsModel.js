@@ -24,7 +24,7 @@ const SystemSettingsSchema = new mongoose.Schema(
     },
     supportEmail: {
       type: String,
-      default: "info@goininvest.com",
+      default: "info@coinvero.app",
     },
     smtpConfig: {
       enabled: { type: Boolean, default: true },

@@ -52,8 +52,8 @@ app.use(cookieParser());
 const cron = require("node-cron");
 const getLeadModel = require("./crmDB/models/leadsModel");
 let ALLOWED_ORIGINS = [
-  "https://goininvest.com",
-  "https://www.goininvest.com",
+  "https://coinvero.app",
+  "https://www.coinvero.app",
   "https://rcenterltd.com",
   "https://www.rcenterltd.com",
   "https://chainanalytik.com",
