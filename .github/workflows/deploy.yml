@@ -17,4 +17,4 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            /var/www/goininvest/deploy.sh
+            /var/www/coinvero/deploy.sh
