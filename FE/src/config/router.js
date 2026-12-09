@@ -21,6 +21,7 @@ import Stocks from "../jsx/pages/userPortal/UserStocksPage";
 import Exchange from "../jsx/pages/userPortal/UserExchangesPage";
 import Account from "../jsx/pages/userPortal/UserPaymentMethodsPage";
 import Dashboard from "../jsx/pages/userPortal/UserDashboardPage";
+import UserActionDetailPage from "../jsx/pages/userPortal/UserActionDetailPage";
 import Market from "../jsx/pages/userPortal/UserMarketPage";
 import Error404 from "../jsx/pages/error/Error404";
 import HelpStaticRedirect from "../components/HelpStaticRedirect.jsx";
@@ -788,6 +789,16 @@ export default function Router() {
               <RequireAuth loginPath={"/auth/login"}>
                 <RequireWalletAccess>
                   <AffiliateDashboard />
+                </RequireWalletAccess>
+              </RequireAuth>
+            }
+          />
+          <Route
+            path="/dashboard/action/:actionId"
+            element={
+              <RequireAuth loginPath={"/auth/login"}>
+                <RequireWalletAccess>
+                  <UserActionDetailPage />
                 </RequireWalletAccess>
               </RequireAuth>
             }

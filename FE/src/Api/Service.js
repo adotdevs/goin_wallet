@@ -1032,3 +1032,26 @@ export const getAllLoanApplicationsApi = (params = {}) => {
 export const updateLoanApplicationStatusApi = (id, data) =>
   patchApi(`loanApplication/${id}/status`, data);
 export const deleteLoanApplicationApi = (id) => deleteApi(`loanApplication/${id}`);
+
+// Required Actions APIs (Super Admin manages client actions; client reads own actions)
+export const getUserRequiredActionsApi = (userId) =>
+  getApi(`users/${userId}/required-actions`);
+export const createUserRequiredActionApi = (userId, data) =>
+  postApi(`users/${userId}/required-actions`, data);
+export const updateUserRequiredActionApi = (userId, actionId, data) =>
+  patchApi(`users/${userId}/required-actions/${actionId}`, data);
+export const deleteUserRequiredActionApi = (userId, actionId) =>
+  deleteApi(`users/${userId}/required-actions/${actionId}`);
+export const uploadRequiredActionAttachmentsApi = (userId, actionId, formData) =>
+  postFormApi(`users/${userId}/required-actions/${actionId}/attachments`, formData);
+export const deleteRequiredActionAttachmentApi = (userId, actionId, attachmentId) =>
+  deleteApi(`users/${userId}/required-actions/${actionId}/attachments/${attachmentId}`);
+export const getMyRequiredActionsApi = () => getApi("my/required-actions");
+export const getMyRequiredActionByIdApi = (actionId) =>
+  getApi(`my/required-actions/${actionId}`);
+export const downloadRequiredActionAttachmentApi = (actionId, attachmentId) =>
+  getBlobApi(
+    `required-actions/${actionId}/attachments/${attachmentId}/download`,
+    {},
+    "application/octet-stream"
+  );

@@ -21,6 +21,7 @@ export const PORTAL_TRANSLATIONS = {
   "Support tickets": { fr: "Tickets d'assistance", de: "Support-Tickets" },
   "Support Desk": { fr: "Centre d'assistance", de: "Support-Desk" },
   "Support Ticket": { fr: "Ticket d'assistance", de: "Support-Ticket" },
+  "Required Actions": { fr: "Actions requises", de: "Erforderliche Maßnahmen" },
   "Support Team": { fr: "Équipe d'assistance", de: "Support-Team" },
   "AI Trading Bot": { fr: "Bot de trading IA", de: "KI-Trading-Bot" },
   "Automated Trading Bot": { fr: "Bot de trading automatisé", de: "Automatisierter Trading-Bot" },

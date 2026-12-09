@@ -95,6 +95,7 @@ const PAGE_TITLES = {
   support: "Support Desk",
   "create-ticket": "Create Ticket",
   tickets: "Support Ticket",
+  action: "Required Actions",
   market: "Market",
   stocks: "Stocks",
   legal: "Legal",

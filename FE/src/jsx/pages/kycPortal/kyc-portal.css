@@ -3600,6 +3600,10 @@ html.kyc-portal-active body::-webkit-scrollbar-thumb:hover {
     display: inline !important;
   }
 
+  #kyc-portal .sm\:flex{
+    display: flex !important;
+  }
+
   #kyc-portal .sm\:inline-flex{
     display: inline-flex !important;
   }

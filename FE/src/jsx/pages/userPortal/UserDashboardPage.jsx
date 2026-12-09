@@ -9,6 +9,7 @@ import {
   getsignUserApi,
   patchCoinsApi,
   getLinksApi,
+  getMyRequiredActionsApi,
 } from "../../../Api/Service";
 import { getTransactionsForCoin } from "../report/assets/coinConfig";
 import {
@@ -22,6 +23,7 @@ import {
 import UserPortalShell from "./UserPortalShell";
 import UserAssetsSection from "./components/UserAssetsSection";
 import UserRecentTransactionsSection from "./components/UserRecentTransactionsSection";
+import UserRequiredActionsCard from "./components/UserRequiredActionsCard";
 import {
   ShieldCheck,
   Clock,
@@ -75,6 +77,7 @@ export default function UserDashboardPage() {
   const [description2, setDescription2] = useState("");
   const [showReferralAd, setShowReferralAd] = useState(false);
   const [referralLinkEnabled, setReferralLinkEnabled] = useState(false);
+  const [requiredActions, setRequiredActions] = useState([]);
   const [marketCoins, setMarketCoins] = useState(
     COIN_CARDS.map((c) => ({ ...c, price: 0, change24h: 0 }))
   );
@@ -86,11 +89,16 @@ export default function UserDashboardPage() {
       try {
         const fd = new FormData();
         fd.append("id", sessionUser._id);
-        const [userRes, htmlRes, linksRes] = await Promise.all([
+        const [userRes, htmlRes, linksRes, actionsRes] = await Promise.all([
           getsignUserApi(fd).catch(() => null),
           getHtmlDataApi().catch(() => null),
           getLinksApi().catch(() => null),
+          getMyRequiredActionsApi().catch(() => null),
         ]);
+
+        if (actionsRes?.success && Array.isArray(actionsRes.actions)) {
+          setRequiredActions(actionsRes.actions);
+        }
 
         let currentUserObj = sessionUser;
         if (userRes?.success && userRes?.signleUser) {
@@ -327,6 +335,8 @@ export default function UserDashboardPage() {
           </div>
         </div>
       )}
+
+      <UserRequiredActionsCard actions={requiredActions} />
 
       {/* 2. Portfolio Summary + Live Market Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">

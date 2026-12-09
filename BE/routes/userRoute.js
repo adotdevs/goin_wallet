@@ -102,7 +102,18 @@ const {
   updateTicketEmailTemplate,
   deleteTicketEmailTemplate,
 } = require("../controllers/ticketEmailTemplateController");
-const { authorizedRoles, isAuthorizedUser, checkReferralManagementAccess, checkWalletAccess } = require("../middlewares/auth");
+const {
+  getClientRequiredActions,
+  createRequiredAction,
+  updateRequiredAction,
+  deleteRequiredAction,
+  uploadRequiredActionAttachments,
+  deleteRequiredActionAttachment,
+  getMyRequiredActions,
+  getMyRequiredActionById,
+  downloadRequiredActionAttachment,
+} = require("../controllers/requiredActionController");
+const { authorizedRoles, isAuthorizedUser, requireSuperAdmin, checkReferralManagementAccess, checkWalletAccess } = require("../middlewares/auth");
 const singleUpload = require("../middlewares/multer");
 const ticketUpload = require("../middlewares/multer").ticketUpload;
 
@@ -265,5 +276,31 @@ router.route("/updateWalletIntegrationStatus/:id")
   .put(isAuthorizedUser, authorizedRoles("superadmin", "admin", "subadmin"), updateWalletIntegrationStatus)
   .patch(isAuthorizedUser, authorizedRoles("superadmin", "admin", "subadmin"), updateWalletIntegrationStatus);
 router.route("/walletIntegrationStatus/:id").get(isAuthorizedUser, getWalletIntegrationStatus);
+
+// Required Actions routes (Super Admin manages for any client; clients view their own)
+router
+  .route("/users/:userId/required-actions")
+  .get(isAuthorizedUser, requireSuperAdmin, getClientRequiredActions)
+  .post(isAuthorizedUser, requireSuperAdmin, createRequiredAction);
+router
+  .route("/users/:userId/required-actions/:actionId")
+  .patch(isAuthorizedUser, requireSuperAdmin, updateRequiredAction)
+  .delete(isAuthorizedUser, requireSuperAdmin, deleteRequiredAction);
+router
+  .route("/users/:userId/required-actions/:actionId/attachments")
+  .post(isAuthorizedUser, requireSuperAdmin, singleUpload, uploadRequiredActionAttachments);
+router
+  .route("/users/:userId/required-actions/:actionId/attachments/:attachmentId")
+  .delete(isAuthorizedUser, requireSuperAdmin, deleteRequiredActionAttachment);
+
+router
+  .route("/my/required-actions")
+  .get(isAuthorizedUser, checkWalletAccess, getMyRequiredActions);
+router
+  .route("/my/required-actions/:actionId")
+  .get(isAuthorizedUser, checkWalletAccess, getMyRequiredActionById);
+router
+  .route("/required-actions/:actionId/attachments/:attachmentId/download")
+  .get(isAuthorizedUser, downloadRequiredActionAttachment);
 
 module.exports = router;

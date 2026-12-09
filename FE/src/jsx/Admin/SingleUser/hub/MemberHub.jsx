@@ -24,6 +24,7 @@ import {
   Ban,
   Activity,
   Calendar,
+  ListChecks,
 } from "lucide-react";
 import { signleUsersApi, updateWalletIntegrationStatusApi } from "../../../../Api/Service";
 import { extractLivePrices, normalizeWalletUrl as _unused } from "../../../../utils/euroCoinUtils";
@@ -33,6 +34,7 @@ import MemberPageChrome from "./MemberPageChrome";
 import OverviewTab from "./OverviewTab";
 import HubKycTab from "./tabs/HubKycTab";
 import HubDocumentsTab from "./tabs/HubDocumentsTab";
+import HubRequiredActionsTab from "./tabs/HubRequiredActionsTab";
 import HubCryptoCardTab from "./tabs/HubCryptoCardTab";
 import mm from "./MemberHub.module.css";
 import { formatDate, formatDateTime, initials, isStaffProfile } from "./hubData";
@@ -54,6 +56,7 @@ const BINANCE_TABS = [
   { key: "card", tab: "assets", sub: "card", label: "Crypto Card", icon: CreditCard },
   { key: "kyc", tab: "compliance", sub: "kyc", label: "KYC", icon: ShieldCheck },
   { key: "documents", tab: "compliance", sub: "documents", label: "Documents", icon: FolderOpen },
+  { key: "actions", tab: "compliance", sub: "actions", label: "Required Actions", icon: ListChecks, superAdminOnly: true },
   { key: "loan", tab: "compliance", sub: "loan", label: "Loan", icon: FileText },
   { key: "portfolio", tab: "portfolio", sub: "", label: "Tokens & Staking", icon: Coins },
 ];
@@ -70,6 +73,7 @@ const resolveActiveKey = (tab, sub, editing) => {
   }
   if (tab === "compliance") {
     if (sub === "documents") return "documents";
+    if (sub === "actions") return "actions";
     if (sub === "loan") return "loan";
     return "kyc";
   }
@@ -87,6 +91,7 @@ const MemberHub = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const Navigate = useNavigate();
   const authUser = useAuthUser();
+  const isSuperAdmin = authUser()?.user?.role === "superadmin";
 
   const rawTab = searchParams.get("tab") || "overview";
   const rawSub = searchParams.get("sub") || "";
@@ -429,7 +434,7 @@ const MemberHub = () => {
 
             {/* Pill Tab Bar */}
             <nav className={mm.pillTabsWrap} aria-label="Member Hub Navigation">
-              {BINANCE_TABS.map((item) => {
+              {BINANCE_TABS.filter((item) => !item.superAdminOnly || isSuperAdmin).map((item) => {
                 const Icon = item.icon;
                 const isActive = activeKey === item.key;
                 return (
@@ -499,6 +504,8 @@ const MemberHub = () => {
             {activeKey === "kyc" && <HubKycTab />}
 
             {activeKey === "documents" && <HubDocumentsTab />}
+
+            {activeKey === "actions" && isSuperAdmin && <HubRequiredActionsTab />}
 
             {activeKey === "loan" && (
               <React.Suspense fallback={<TabFallback />}>

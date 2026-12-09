@@ -224,16 +224,14 @@
 /* Pill Tab Bar — High-specificity & !important to beat global .admin button resets */
 .pillTabsWrap {
   display: flex !important;
+  flex-wrap: wrap !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   gap: 6px !important;
-  overflow-x: auto !important;
-  overflow-y: hidden !important;
   padding: 6px 8px !important;
   background: #0f172a !important;
   border: 1px solid #26334d !important;
   border-radius: 12px !important;
-  scrollbar-width: none;
 }
 
 .pillTabsWrap::-webkit-scrollbar {
@@ -244,10 +242,10 @@
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 7px !important;
   flex: 1 1 auto !important;
-  min-height: 38px !important;
-  padding: 8px 14px !important;
+  min-height: 36px !important;
+  padding: 7px 12px !important;
   margin: 0 !important;
   border-radius: 8px !important;
   border: 1px solid transparent !important;
@@ -255,7 +253,7 @@
   background-image: none !important;
   color: #94a3b8 !important;
   -webkit-text-fill-color: #94a3b8 !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
   line-height: 1.2 !important;
   cursor: pointer !important;
@@ -809,8 +807,39 @@
 .formStack { display: flex; flex-direction: column; gap: 14px; }
 .fieldGroup { display: flex; flex-direction: column; gap: 6px; }
 .fieldGroup label { font-size: 12px; font-weight: 700; color: var(--mm-muted); }
-.fieldGroup input { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #334155; background: var(--mm-bg); color: var(--mm-text); font-size: 13.5px; font-weight: 600; }
-.fieldGroup input:focus { border-color: var(--mm-primary); outline: none; }
+.fieldGroup input,
+.fieldGroup select,
+.fieldGroup textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: var(--mm-bg);
+  color: var(--mm-text);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.fieldGroup input:focus,
+.fieldGroup select:focus,
+.fieldGroup textarea:focus {
+  border-color: var(--mm-primary);
+  outline: none;
+}
+.modalBox :global(input[type="date"]) {
+  position: relative;
+  color-scheme: dark;
+}
+.modalBox :global(input[type="date"]::-webkit-calendar-picker-indicator) {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  opacity: 0.85 !important;
+  color: inherit !important;
+  filter: invert(0.85);
+  cursor: pointer !important;
+}
 .fieldErr { font-size: 11.5px; color: #fb7185; font-weight: 600; }
 
 .modalOverlay { position: fixed; inset: 0; z-index: 12000; background: rgba(2, 6, 23, 0.82); display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -822,7 +851,17 @@
 .feed { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .feedItem { display: flex; flex-direction: column; gap: 3px; padding-bottom: 12px; border-bottom: 1px solid var(--mm-border); }
 .feedItem:last-child { border-bottom: 0; padding-bottom: 0; }
-.empty { padding: 36px 16px; text-align: center; color: var(--mm-faint); font-size: 13px; }
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--mm-faint);
+  font-size: 13.5px;
+}
 .skel { display: block; border-radius: 10px; background: var(--mm-surface-3); }
 
 @media (max-width: 1024px) {
