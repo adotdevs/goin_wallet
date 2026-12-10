@@ -82,7 +82,14 @@ let server = app.listen(PORT, () => {
 // ✅ Setup Socket.io for real-time email queue updates
 const io = new Server(server, {
   cors: {
-    origin: process.env.BASE_URL || "http://localhost:3000",
+    origin: [
+      "https://goinprime.com",
+      "https://www.goinprime.com",
+      "https://goinprime.com",
+      "https://www.goinprime.com",
+      "http://localhost:3000",
+      "http://localhost:3001",
+    ],
     credentials: true
   }
 });

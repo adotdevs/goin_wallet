@@ -322,7 +322,7 @@ const Sidebar = ({ isCollapsed, setIsSidebarCollapsed, isMobileMenu, setisMobile
             }
           } catch (e) {
             // Fallback: check API URL directly
-            const apiUrl = process.env.REACT_APP_API_URL || 'https://api.coinvero.app/api/v1';
+            const apiUrl = process.env.REACT_APP_API_URL || 'https://api.goinprime.com/api/v1';
             if (apiUrl.includes('localhost') || apiUrl.includes('127.0.0.1') || apiUrl.startsWith('http://')) {
               localStorage.removeItem('jwttoken');
             }

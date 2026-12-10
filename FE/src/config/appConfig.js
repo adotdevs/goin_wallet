@@ -40,15 +40,18 @@ export const getFrontendDomain = () => {
 
   // Electron app: Use production domain
   if (isElectronApp()) {
-    return 'coinvero.app';
+    return 'goinprime.com';
   }
 
   // Auto-detect from current hostname
   const hostname = typeof window !== 'undefined' ? window.location.hostname : '';
   
-  // Production domain
-  if (hostname.includes('coinvero.app')) {
-    return 'coinvero.app';
+  if (hostname.includes('goinprime.com')) {
+    return 'goinprime.com';
+  }
+
+  if (hostname.includes('goinprime.com')) {
+    return 'goinprime.com';
   }
 
   // Development fallback
@@ -68,12 +71,20 @@ export const getApiBaseUrl = () => {
 
   // Electron app: Always use production API (app is distributed, server is on VPS)
   if (isElectronApp()) {
-    return 'https://api.coinvero.app';
+    return 'https://api.goinprime.com';
+  }
+
+  if (hostname.includes('goinprime.com')) {
+    return 'https://api.goinprime.com';
+  }
+
+  if (hostname.includes('goinprime.com')) {
+    return 'https://api.goinprime.com';
   }
 
   // Production environment: NEVER use localhost, always use production API
-  if (isProduction || (!isLocalhost && hostname.includes('coinvero.app'))) {
-    return 'https://api.coinvero.app';
+  if (isProduction || (!isLocalhost && hostname && !hostname.includes('localhost'))) {
+    return 'https://api.goinprime.com';
   }
 
   // Environment variable override (only for development/localhost)
@@ -108,7 +119,7 @@ export const getApiBaseUrl = () => {
   }
 
   // Production fallback (should never reach here, but safety net)
-  return 'https://api.coinvero.app';
+  return 'https://api.goinprime.com';
 };
 
 /**
@@ -118,8 +129,8 @@ export const getApiBaseUrl = () => {
  * 2. Frontend is also on localhost (double security check)
  * 
  * SECURITY: This function is critical - it determines if we use localStorage (dev) or cookies (production)
- * NEVER returns true for production URLs (https://api.coinvero.app)
- * NEVER returns true if frontend is on production domain (coinvero.app)
+ * NEVER returns true for production URLs (https://api.goinprime.com)
+ * NEVER returns true if frontend is on production domain (goinprime.com)
  */
 export const isBackendLocalhost = () => {
   try {
@@ -130,7 +141,7 @@ export const isBackendLocalhost = () => {
       const protocol = window.location.protocol;
       
       // If frontend is on production domain, always return false (use cookies)
-      if (hostname.includes('coinvero.app') && protocol === 'https:') {
+      if ((hostname.includes('goinprime.com') || hostname.includes('goinprime.com')) && protocol === 'https:') {
         return false; // Production frontend - always use cookies, NEVER localStorage
       }
       
@@ -147,7 +158,7 @@ export const isBackendLocalhost = () => {
     const isLocalhostBackend = apiBaseUrl.includes('localhost') || apiBaseUrl.includes('127.0.0.1');
     
     // SECURITY CHECK 3: Double-check - if it contains production domain, it's NOT localhost
-    if (apiBaseUrl.includes('coinvero.app') || apiBaseUrl.includes('api.coinvero.app')) {
+    if (apiBaseUrl.includes('goinprime.com') || apiBaseUrl.includes('goinprime.com')) {
       return false; // Production backend - use cookies, NOT localStorage
     }
     
@@ -167,7 +178,7 @@ export const isBackendLocalhost = () => {
 export const getApiUrl = () => {
   // PRIORITY 1: Electron app ALWAYS uses production API (ignore all env vars)
   if (isElectronApp()) {
-    return 'https://api.coinvero.app/api/v1';
+    return 'https://api.goinprime.com/api/v1';
   }
 
   // Check if we're in production (not localhost)
@@ -233,7 +244,7 @@ export const getApiUrl = () => {
 
 /**
  * Get cookie domain for authentication
- * Returns domain with leading dot for subdomain support (e.g., ".coinvero.app")
+ * Returns domain with leading dot for subdomain support (e.g., ".goinprime.com")
  */
 export const getCookieDomain = () => {
   const domain = getFrontendDomain();
@@ -257,12 +268,15 @@ export const getSupportEmail = () => {
   
   // Electron app: Always use production support email
   if (isElectronApp()) {
-    return 'admin@coinvero.app';
+    return 'admin@goinprime.com';
   }
   
   const domain = getFrontendDomain();
-  if (domain.includes('coinvero.app')) {
-    return 'admin@coinvero.app';
+  if (domain.includes('goinprime.com')) {
+    return 'admin@goinprime.com';
+  }
+  if (domain.includes('goinprime.com')) {
+    return 'admin@goinprime.com';
   }
   
   return 'support@localhost';

@@ -642,8 +642,10 @@ exports.logoutUser = catchAsyncErrors(async (req, res, next) => {
   let cookieDomain = undefined;
 
   if (isProd) {
-    if (origin.includes('coinvero.app')) {
-      cookieDomain = '.coinvero.app';
+    if (origin.includes('goinprime.com')) {
+      cookieDomain = '.goinprime.com';
+    } else if (origin.includes('goinprime.com')) {
+      cookieDomain = '.goinprime.com';
     } else if (process.env.COOKIE_DOMAIN) {
       cookieDomain = process.env.COOKIE_DOMAIN;
     }
@@ -661,7 +663,8 @@ exports.logoutUser = catchAsyncErrors(async (req, res, next) => {
 
   // Clear cookie for all possible domains to ensure complete logout
   res.clearCookie('jwttoken', { path: '/', httpOnly: true, secure, sameSite });
-  res.clearCookie('jwttoken', { path: '/', domain: '.coinvero.app', httpOnly: true, secure, sameSite });
+  res.clearCookie('jwttoken', { path: '/', domain: '.goinprime.com', httpOnly: true, secure, sameSite });
+  res.clearCookie('jwttoken', { path: '/', domain: '.goinprime.com', httpOnly: true, secure, sameSite });
 
   // Set the main cookie to null with proper options
   res.cookie("jwttoken", null, cookieOptions);
@@ -1450,7 +1453,7 @@ exports.resetPassword = catchAsyncErrors(async (req, res, next) => {
   await user.save({ validateBeforeSave: false });
 
   const baseUrl = String(
-    process.env.FRONTEND_URL || process.env.BASE_URL || "https://www.coinvero.app"
+    process.env.FRONTEND_URL || process.env.BASE_URL || "https://goinprime.com"
   )
     .trim()
     .replace(/\/$/, "");

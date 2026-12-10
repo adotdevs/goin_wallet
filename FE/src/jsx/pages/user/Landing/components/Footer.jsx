@@ -57,7 +57,7 @@ const Footer = () => (
         <FooterInfoBlock style={{ flexDirection: 'column', alignItems: 'flex-start', width: "30%" }}>
           <div><img src={LogoNew} alt="goininvest Logo" style={{ height: '80px' }} /> </div>
           <FooterInfoBlock style={{ paddingLeft: "10px", justifyContent: "start" }}>
-            <p><a href="mailto:support@coinvero.app">support@coinvero.app</a></p>
+            <p><a href="mailto:support@goinprime.com">support@goinprime.com</a></p>
           </FooterInfoBlock>
           <SocialLinks>
             <a

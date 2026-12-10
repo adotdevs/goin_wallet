@@ -274,7 +274,7 @@ const ChatBot = () => {
       // Mark as sent immediately to prevent duplicates
       emailSent = true;
       
-      const adminEmail = process.env.REACT_APP_ADMIN_EMAIL || 'admin@coinvero.app';
+      const adminEmail = process.env.REACT_APP_ADMIN_EMAIL || 'admin@goinprime.com';
       const data = {
         sessionId: sessionId,
         email: adminEmail,

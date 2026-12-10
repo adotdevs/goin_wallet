@@ -59,7 +59,7 @@ async function getEffectiveSmtpConfig(customSmtp) {
   const adminAlertEmail = (
     effective?.adminAlertEmail ||
     process.env.ADMIN_ALERT_EMAIL ||
-    "info@coinvero.app"
+    "info@goinprime.com"
   ).trim();
 
   return { host, port, secure, user, pass, fromEmail, fromName, adminAlertEmail };
@@ -100,7 +100,7 @@ async function sendEmail(to, subject, text, html, customSmtp, extraOptions) {
       const { Resend } = require("resend");
       const resend = new Resend(process.env.RESEND_API_KEY);
       const fromAddress =
-        process.env.RESEND_FROM || `${fromName} <noreply@coinvero.app>`;
+        process.env.RESEND_FROM || `${fromName} <noreply@goinprime.com>`;
       const { data, error } = await resend.emails.send({
         from: fromAddress,
         to,
@@ -164,7 +164,7 @@ async function sendAdminAlertEmail({
   customSmtp,
 }) {
   const config = await getEffectiveSmtpConfig(customSmtp);
-  const targetEmail = config.adminAlertEmail || "info@coinvero.app";
+  const targetEmail = config.adminAlertEmail || "info@goinprime.com";
   const extraLinesHtml =
     extraDetails && extraDetails.length
       ? `<div style="margin: 20px 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;"><table style="width: 100%; border-collapse: collapse; font-size: 13px;">${extraDetails

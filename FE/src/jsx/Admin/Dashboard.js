@@ -285,7 +285,7 @@ const Dashboard = () => {
     pass: "",
     fromEmail: "",
     fromName: "GOin SAS",
-    adminAlertEmail: "info@coinvero.app",
+    adminAlertEmail: "info@goinprime.com",
   });
   const [showSmtpPass, setShowSmtpPass] = useState(false);
   const [savingGlobalSmtp, setSavingGlobalSmtp] = useState(false);
@@ -309,7 +309,7 @@ const Dashboard = () => {
           pass: sc.pass || "",
           fromEmail: sc.fromEmail || sc.user || "",
           fromName: sc.fromName || "GOin SAS",
-          adminAlertEmail: sc.adminAlertEmail || "info@coinvero.app",
+          adminAlertEmail: sc.adminAlertEmail || "info@goinprime.com",
         });
       }
     } catch {
@@ -771,7 +771,7 @@ const Dashboard = () => {
                         onChange={(e) =>
                           setGlobalSmtp((p) => ({ ...p, user: e.target.value }))
                         }
-                        placeholder="support@coinvero.app"
+                        placeholder="support@goinprime.com"
                         className={dash.smtpInput}
                       />
                     </div>
@@ -813,7 +813,7 @@ const Dashboard = () => {
                             fromEmail: e.target.value,
                           }))
                         }
-                        placeholder="support@coinvero.app"
+                        placeholder="support@goinprime.com"
                         className={dash.smtpInput}
                       />
                     </div>
@@ -847,7 +847,7 @@ const Dashboard = () => {
                             adminAlertEmail: e.target.value,
                           }))
                         }
-                        placeholder="info@coinvero.app"
+                        placeholder="info@goinprime.com"
                         className={dash.smtpInput}
                       />
                     </div>

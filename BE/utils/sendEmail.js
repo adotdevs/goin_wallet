@@ -337,7 +337,7 @@ module.exports = async (email, subject, text, fromName = null, html = null, atta
         if (fromName) {
           // Extract email address from RESEND_FROM if it exists, otherwise use default
           const emailMatch = process.env.RESEND_FROM?.match(/<(.+)>/);
-          const emailAddress = emailMatch ? emailMatch[1] : 'noreply@coinvero.app';
+          const emailAddress = emailMatch ? emailMatch[1] : 'noreply@goinprime.com';
           fromField = `${fromName} <${emailAddress}>`;
         } else {
           // Use RESEND_FROM if set, otherwise construct from WebName

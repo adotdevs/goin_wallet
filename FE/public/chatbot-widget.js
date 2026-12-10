@@ -7,8 +7,8 @@
  * Or with configuration:
  * <script>
  *   window.ChatbotConfig = {
- *     apiUrl: 'https://api.coinvero.app/api/v1',
- *     adminEmail: 'admin@coinvero.app',
+ *     apiUrl: 'https://api.goinprime.com/api/v1',
+ *     adminEmail: 'admin@goinprime.com',
  *     botAvatar: 'https://your-domain.com/bot.jpg',
  * 
  *     // Optional (backwards compatible):
@@ -34,8 +34,8 @@
 
   // Configuration
   const config = window.ChatbotConfig || {};
-  const API_URL = config.apiUrl || 'https://api.coinvero.app/api/v1';
-  const ADMIN_EMAIL = config.adminEmail || 'admin@coinvero.app';
+  const API_URL = config.apiUrl || 'https://api.goinprime.com/api/v1';
+  const ADMIN_EMAIL = config.adminEmail || 'admin@goinprime.com';
   const THEME = (config && typeof config.theme === 'object' && config.theme) ? config.theme : {};
   const ASSISTANT_ID = typeof config.assistantId === 'string' && config.assistantId.trim().length > 0 ? config.assistantId.trim() : null;
   const USE_WIDGET_ASSISTANT = typeof config.useWidgetAssistant === 'boolean' ? config.useWidgetAssistant : true;

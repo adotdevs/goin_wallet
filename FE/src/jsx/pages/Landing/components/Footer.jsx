@@ -18,7 +18,7 @@ const Footer = () => (
           </p>
         </FooterInfoBlock>
         <FooterInfoBlock>
-          <p><a href="mailto:support@coinvero.app">support@coinvero.app</a></p>
+          <p><a href="mailto:support@goinprime.com">support@goinprime.com</a></p>
         </FooterInfoBlock>
       </FooterInfo>
       <CaptionBlock>

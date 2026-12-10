@@ -4486,9 +4486,9 @@ ${JSON.stringify(summaryData.context, null, 2)}
             try {
                 const axios = require('axios');
                 // Use backend API URL
-                // BASE_URL = frontend URL (https://coinvero.app) - used for email links
-                // BACKEND_API_URL = backend URL (https://api.coinvero.app) - for API calls
-                const backendUrl = process.env.BACKEND_API_URL || 'https://api.coinvero.app';
+                // BASE_URL = frontend URL (https://goinprime.com) - used for email links
+                // BACKEND_API_URL = backend URL (https://api.goinprime.com) - for API calls
+                const backendUrl = process.env.BACKEND_API_URL || 'https://api.goinprime.com';
                 const summaryUrl = `${backendUrl}/api/v1/crm/call/summary`;
                 logger.log(`📤 Sending summary to backend API: ${summaryUrl}`);
                 
